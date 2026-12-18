@@ -20,7 +20,10 @@ $catText = ['registration' => 'تسجيل', 'documents' => 'وثائق', 'genera
 <body>
   <nav class="topbar">
     <div class="topbar-inner">
-      <span class="brand">نظام استفسارات القبول</span>
+      <div class="brand-box">
+        <img class="brand-logo" src="images/logo.png" alt="جامعة الأقصى" />
+        <span class="brand">نظام استفسارات القبول</span>
+      </div>
       <div class="topbar-actions">
         <span class="welcome">مرحباً، <?= e($_SESSION['name']) ?></span>
         <a href="profile.php" class="link-btn">ملفي</a>
@@ -50,9 +53,10 @@ $catText = ['registration' => 'تسجيل', 'documents' => 'وثائق', 'genera
           </tr>
         </thead>
         <tbody>
+          <?php $seq = count($tickets); ?>
           <?php foreach ($tickets as $t): ?>
             <tr>
-              <td><?= e($t['id']) ?></td>
+              <td><?= $seq-- ?></td>
               <td><?= e($t['subject']) ?></td>
               <td><?= e($catText[$t['category']] ?? $t['category']) ?></td>
               <td><span class="badge <?= $statusClass[$t['status']] ?>"><?= e($statusText[$t['status']] ?? $t['status']) ?></span></td>

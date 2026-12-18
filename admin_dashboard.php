@@ -27,7 +27,10 @@ $statusClass = ['Open' => 'st-open', 'In Progress' => 'st-progress', 'Closed' =>
 <body>
   <nav class="topbar">
     <div class="topbar-inner">
-      <span class="brand">نظام استفسارات القبول — القبول</span>
+      <div class="brand-box">
+        <img class="brand-logo" src="images/logo.png" alt="جامعة الأقصى" />
+        <span class="brand">نظام استفسارات القبول — القبول</span>
+      </div>
       <div class="topbar-actions">
         <span class="welcome">مرحباً، <?= e($_SESSION['name']) ?></span>
         <a href="profile.php" class="link-btn">ملفي</a>
@@ -76,9 +79,10 @@ $statusClass = ['Open' => 'st-open', 'In Progress' => 'st-progress', 'Closed' =>
           </tr>
         </thead>
         <tbody>
+          <?php $seq = count($tickets); ?>
           <?php foreach ($tickets as $t): ?>
             <tr>
-              <td><?= e($t['id']) ?></td>
+              <td><?= $seq-- ?></td>
               <td><?= e($t['subject']) ?></td>
               <td><?= e($t['first_name'] . ' ' . $t['last_name']) ?></td>
               <td><?= e($categories[$t['category']] ?? $t['category']) ?></td>

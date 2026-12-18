@@ -37,6 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
   <div class="all">
     <div class="card">
+      <img class="logo" src="images/logo.png" alt="جامعة الأقصى" />
       <h2>Student Admissions Inquiry System</h2>
       <h1>تسجيل الدخول</h1>
       <p>أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى حسابك.</p>

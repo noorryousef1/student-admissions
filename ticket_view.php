@@ -61,7 +61,10 @@ $isClosed    = $ticket['status'] === 'Closed';
 <body>
   <nav class="topbar">
     <div class="topbar-inner">
-      <span class="brand">نظام استفسارات القبول</span>
+      <div class="brand-box">
+        <img class="brand-logo" src="images/logo.png" alt="جامعة الأقصى" />
+        <span class="brand">نظام استفسارات القبول</span>
+      </div>
       <div class="topbar-actions">
         <span class="welcome">مرحباً، <?= e($_SESSION['name']) ?></span>
         <a href="<?= $isAdmin ? 'admin_dashboard.php' : 'dashboard.php' ?>" class="link-btn">لوحتي</a>
@@ -72,7 +75,7 @@ $isClosed    = $ticket['status'] === 'Closed';
 
   <main class="page page-narrow">
     <div class="page-head">
-      <h1 class="page-title">تذكرة #<?= e($ticket['id']) ?></h1>
+      <h1 class="page-title">تفاصيل التذكرة</h1>
       <span class="badge <?= $statusClass[$ticket['status']] ?>"><?= e($statusText[$ticket['status']]) ?></span>
     </div>
 
